@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../providers/hijri_calender_provider.dart';
+import '../../../../../providers/hijri_calender_provider.dart';
 
 class ReminderCard extends StatelessWidget {
   const ReminderCard({super.key});

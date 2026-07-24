@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../providers/hijri_calender_provider.dart';
+import '../../../../../providers/hijri_calender_provider.dart';
 
 class SelectedDayCard extends StatelessWidget {
   const SelectedDayCard({super.key});

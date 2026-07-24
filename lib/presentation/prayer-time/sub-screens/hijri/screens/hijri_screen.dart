@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../providers/hijri_provider.dart';
+import '../../../../../providers/hijri_provider.dart';
 import 'hijri_calender_screen.dart';
 
 class HijriScreen extends StatelessWidget {

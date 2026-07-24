@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../providers/hijri_calender_provider.dart';
+import '../../../../../providers/hijri_calender_provider.dart';
 
 import 'calender_day_tile.dart';
 

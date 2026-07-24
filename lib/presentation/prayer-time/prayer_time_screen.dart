@@ -3,7 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:quranapp/presentation/prayer-time/sub-screens/daily_dhikr_screen.dart';
-import 'package:quranapp/presentation/prayer-time/sub-screens/hijri_screen.dart';
+import 'package:quranapp/presentation/prayer-time/sub-screens/hijri/screens/hijri_screen.dart';
 import 'package:quranapp/presentation/prayer-time/sub-screens/prayer_streak_screen.dart';
 import 'package:quranapp/presentation/prayer-time/sub-screens/tashbeeh_screen.dart';
 import 'package:quranapp/presentation/prayer-time/widgets/prayer_tile.dart';

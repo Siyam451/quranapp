@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../providers/hijri_calender_provider.dart';
+import '../../../../../providers/hijri_calender_provider.dart';
 import '../widgets/calender_grid_dart.dart';
+import '../widgets/calender_header.dart';
 import '../widgets/daily_quoto.dart';
 import '../widgets/event_card.dart';
 import '../widgets/month_navigation.dart';
-import '../widgets/month_progress_card.dart';
+import '../../../widgets/month_progress_card.dart';
 import '../widgets/moon_phase_card.dart';
 import '../widgets/reminder_card.dart';
 import '../widgets/selected_day_card.dart';
@@ -27,13 +28,13 @@ class FullHijriCalendarScreen extends StatelessWidget {
       body: Consumer<HijriCalendarProvider>(
         builder: (context, provider, child) {
 
-          if (provider.isLoading) {
+          if(provider.isLoading){
             return const Center(
               child: CircularProgressIndicator(),
             );
           }
 
-          if (provider.error != null) {
+          if(provider.error!=null){
             return Center(
               child: Text(provider.error!),
             );
@@ -41,49 +42,47 @@ class FullHijriCalendarScreen extends StatelessWidget {
 
           return SingleChildScrollView(
 
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
 
             child: Column(
 
-              crossAxisAlignment: CrossAxisAlignment.start,
-
               children: [
 
-                const MonthNavigation(),
+                const CalendarHeader(),
 
-                const SizedBox(height: 15),
+                const SizedBox(height:25),
 
                 const WeekHeader(),
 
-                const SizedBox(height: 10),
+                const SizedBox(height:12),
 
                 const CalendarGrid(),
 
-                const SizedBox(height: 25),
+                const SizedBox(height:25),
 
                 const SelectedDayCard(),
 
-                const SizedBox(height: 15),
+                const SizedBox(height:18),
 
                 const MoonPhaseCard(),
 
-                const SizedBox(height: 15),
+                const SizedBox(height:18),
 
                 const EventCard(),
 
-                const SizedBox(height: 15),
+                const SizedBox(height:18),
 
                 const MonthProgressCard(),
 
-                const SizedBox(height: 15),
+                const SizedBox(height:18),
 
                 const ReminderCard(),
 
-                const SizedBox(height: 15),
+                const SizedBox(height:18),
 
                 DailyQuoteCard(),
 
-                const SizedBox(height: 30),
+                const SizedBox(height:50),
               ],
             ),
           );
