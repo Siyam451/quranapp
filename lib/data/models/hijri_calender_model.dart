@@ -1,4 +1,5 @@
 class HijriCalendarModel {
+
   final String hijriDay;
   final String hijriMonth;
   final String hijriYear;
@@ -15,7 +16,7 @@ class HijriCalendarModel {
   });
 
   factory HijriCalendarModel.fromJson(
-      Map<String, dynamic> json) {
+      Map<String, dynamic> json){
 
     return HijriCalendarModel(
 

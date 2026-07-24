@@ -2,6 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../providers/hijri_calender_provider.dart';
+import '../widgets/calender_grid_dart.dart';
+import '../widgets/daily_quoto.dart';
+import '../widgets/event_card.dart';
+import '../widgets/month_navigation.dart';
+import '../widgets/month_progress_card.dart';
+import '../widgets/moon_phase_card.dart';
+import '../widgets/reminder_card.dart';
+import '../widgets/selected_day_card.dart';
+import '../widgets/week_header.dart';
 
 
 class FullHijriCalendarScreen extends StatelessWidget {
@@ -30,156 +39,53 @@ class FullHijriCalendarScreen extends StatelessWidget {
             );
           }
 
-          return Column(
-            children: [
+          return SingleChildScrollView(
 
-              /// Month Header
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
-                  children: [
+            padding: const EdgeInsets.all(16),
 
-                    IconButton(
-                      onPressed: provider.previousMonth,
-                      icon: const Icon(
-                        Icons.arrow_back_ios,
-                      ),
-                    ),
+            child: Column(
 
-                    Text(
-                      provider.currentHijriMonth,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+              crossAxisAlignment: CrossAxisAlignment.start,
 
-                    IconButton(
-                      onPressed: provider.nextMonth,
-                      icon: const Icon(
-                        Icons.arrow_forward_ios,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              children: [
 
-              const Divider(),
+                const MonthNavigation(),
 
-              /// Calendar List
-              Expanded(
-                child: ListView.builder(
-                  itemCount: provider.days.length,
-                  itemBuilder: (context, index) {
+                const SizedBox(height: 15),
 
-                    final day = provider.days[index];
+                const WeekHeader(),
 
-                    final selected =
-                        provider.selectedDay == day;
+                const SizedBox(height: 10),
 
-                    return Card(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
+                const CalendarGrid(),
 
-                      color: selected
-                          ? Colors.purple.shade100
-                          : null,
+                const SizedBox(height: 25),
 
-                      child: ListTile(
+                const SelectedDayCard(),
 
-                        leading: CircleAvatar(
-                          backgroundColor: Colors.purple,
-                          child: Text(
-                            day.hijriDay,
-                            style: const TextStyle(
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
+                const SizedBox(height: 15),
 
-                        title: Text(
-                          "${day.hijriDay} ${day.hijriMonth}",
-                        ),
+                const MoonPhaseCard(),
 
-                        subtitle: Text(
-                          "${day.weekday} • ${day.gregorianDate}",
-                        ),
+                const SizedBox(height: 15),
 
-                        trailing: selected
-                            ? const Icon(
-                          Icons.check_circle,
-                          color: Colors.green,
-                        )
-                            : null,
+                const EventCard(),
 
-                        onTap: () {
-                          provider.selectDay(day);
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),
+                const SizedBox(height: 15),
 
-              /// Selected Day Details
-              if (provider.selectedDay != null)
+                const MonthProgressCard(),
 
-                Container(
-                  width: double.infinity,
+                const SizedBox(height: 15),
 
-                  padding: const EdgeInsets.all(20),
+                const ReminderCard(),
 
-                  decoration: const BoxDecoration(
+                const SizedBox(height: 15),
 
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.purple,
-                        Colors.deepPurple,
-                      ],
-                    ),
-                  ),
+                DailyQuoteCard(),
 
-                  child: Column(
-
-                    children: [
-
-                      const Text(
-                        "Selected Date",
-                        style: TextStyle(
-                          color: Colors.white70,
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        "${provider.selectedDay!.hijriDay} "
-                            "${provider.selectedDay!.hijriMonth} "
-                            "${provider.selectedDay!.hijriYear} AH",
-
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        provider.selectedDay!.gregorianDate,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+                const SizedBox(height: 30),
+              ],
+            ),
           );
         },
       ),
